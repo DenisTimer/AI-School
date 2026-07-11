@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibeforge — создавай продукты с ИИ без классического кода</title>
+  <meta name="description" content="Онлайн-школа вайб-кодинга и AI-инструментов. Собираешь сайты, сервисы и автоматизации с помощью нейросетей. Портфолио и первый заработок уже в процессе обучения." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0a0b0f',
+            panel: '#111318',
+            line: '#22252e',
+            acc: '#c6ff3a',   // лайм
+            acc2: '#3ad0ff',  // электрик
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0a0b0f; }
+    ::selection { background: #c6ff3a; color: #0a0b0f; }
+
+    /* Появление блоков при скролле */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .grad-text { background: linear-gradient(100deg, #c6ff3a, #3ad0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .grad-border { position: relative; }
+    .grad-border::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, #c6ff3a55, #3ad0ff55); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+    /* Мигающий курсор в терминале */
+    .cursor { display: inline-block; width: 9px; height: 1.05em; background: #c6ff3a; margin-left: 2px; vertical-align: text-bottom; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .glow { background: radial-gradient(600px 300px at 50% -10%, rgba(58,208,255,.14), transparent 60%), radial-gradient(500px 260px at 85% 10%, rgba(198,255,58,.10), transparent 60%); }
+
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-plus { transform: rotate(45deg); }
+  </style>
+</head>
+
+<body class="font-sans text-slate-200 antialiased">
+
+  <!-- ============ ХЕДЕР ============ -->
+  <header class="sticky top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#top" class="flex items-center gap-2 font-mono text-lg font-bold tracking-tight">
+        <span class="grid h-7 w-7 place-items-center rounded-md bg-acc text-ink">⚡</span>
+        <span>vibe<span class="grad-text">forge</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+        <a href="#program" class="transition hover:text-white">Программа</a>
+        <a href="#how" class="transition hover:text-white">Как учим</a>
+        <a href="#pricing" class="transition hover:text-white">Тарифы</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+      </nav>
+
+      <a href="#apply" class="hidden rounded-lg bg-acc px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110 md:inline-block">Записаться</a>
+
+      <!-- Бургер -->
+      <button id="burger" aria-label="Меню" class="grid h-10 w-10 place-items-center rounded-lg border border-line md:hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden border-t border-line bg-panel px-5 py-4 md:hidden">
+      <nav class="flex flex-col gap-1 text-slate-300">
+        <a href="#program" class="rounded-lg px-3 py-3 hover:bg-white/5">Программа</a>
+        <a href="#how" class="rounded-lg px-3 py-3 hover:bg-white/5">Как учим</a>
+        <a href="#pricing" class="rounded-lg px-3 py-3 hover:bg-white/5">Тарифы</a>
+        <a href="#faq" class="rounded-lg px-3 py-3 hover:bg-white/5">FAQ</a>
+        <a href="#apply" class="mt-2 rounded-lg bg-acc px-3 py-3 text-center font-semibold text-ink">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ ХИРО ============ -->
+    <section class="glow">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-acc"></span> набор открыт · поток стартует раз в 2 недели
+          </span>
+
+          <h1 class="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Создавай продукты с ИИ <span class="grad-text">без классического программирования</span>
+          </h1>
+
+          <p class="mt-5 max-w-lg text-lg leading-relaxed text-slate-400">
+            Учим собирать сайты, сервисы и автоматизации с помощью нейросетей. Не лекции ради сертификата — реальные проекты, портфолио и первый заработок уже во время учёбы.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#apply" class="rounded-xl bg-acc px-6 py-3.5 text-center font-semibold text-ink transition hover:brightness-110">Записаться на поток</a>
+            <a href="#program" class="rounded-xl border border-line bg-panel px-6 py-3.5 text-center font-semibold text-slate-200 transition hover:border-slate-500">Посмотреть программу</a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-xs text-slate-500">
+            <span>◆ 5 модулей</span>
+            <span>◆ проект с первой недели</span>
+            <span>◆ живые разборы</span>
+          </div>
+        </div>
+
+        <!-- Окно терминала -->
+        <div class="grad-border rounded-2xl bg-panel/80 shadow-2xl shadow-black/50">
+          <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+            <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+            <span class="ml-2 font-mono text-xs text-slate-500">vibeforge — build</span>
+          </div>
+          <div class="p-5 font-mono text-sm leading-relaxed">
+            <div class="text-slate-500">$ <span class="text-acc2">ai</span> build</div>
+            <div class="mt-2 text-slate-300">
+              <span class="text-slate-500">&gt;</span> <span id="typed"></span><span class="cursor align-middle"></span>
+            </div>
+            <div id="aiResp" class="mt-4 hidden space-y-1 text-slate-400">
+              <div><span class="text-acc">✓</span> генерирую структуру лендинга</div>
+              <div><span class="text-acc">✓</span> подключаю форму заявки</div>
+              <div><span class="text-acc">✓</span> деплой на прод</div>
+              <div class="pt-2 text-white">Готово за <span class="text-acc2">42с</span> → your-project.app</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ БОЛИ / КОНТРАСТ ============ -->
+    <section class="border-t border-line/60">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Обычные курсы <span class="text-slate-600">vs</span> мы</h2>
+        <p class="reveal mt-3 max-w-xl text-slate-400">Разница не в громких словах, а в том, чем ты занят каждый день учёбы.</p>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <!-- пара 1 -->
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="text-sm text-slate-500 line-through decoration-slate-600">Теория месяцами</div>
+            <div class="mt-2 flex items-start gap-2 text-lg font-semibold text-white">
+              <span class="grad-text">→</span> Проект с первой недели
+            </div>
+            <p class="mt-3 text-sm text-slate-400">Ты пишешь промпты и собираешь рабочий продукт, а не конспектируешь видео.</p>
+          </div>
+          <!-- пара 2 -->
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="text-sm text-slate-500 line-through decoration-slate-600">Сертификат в стол</div>
+            <div class="mt-2 flex items-start gap-2 text-lg font-semibold text-white">
+              <span class="grad-text">→</span> Портфолио из проектов
+            </div>
+            <p class="mt-3 text-sm text-slate-400">На выходе — ссылки на живые сайты и боты, которые можно показать заказчику.</p>
+          </div>
+          <!-- пара 3 -->
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="text-sm text-slate-500 line-through decoration-slate-600">Учишься один</div>
+            <div class="mt-2 flex items-start gap-2 text-lg font-semibold text-white">
+              <span class="grad-text">→</span> Комьюнити и разборы
+            </div>
+            <p class="mt-3 text-sm text-slate-400">Чат, где отвечают, и живые разборы твоего кода и промптов раз в неделю.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПРОГРАММА ============ -->
+    <section id="program" class="border-t border-line/60 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Программа</h2>
+        <p class="reveal mt-3 max-w-xl text-slate-400">Пять модулей. В каждом ты что-то делаешь руками, а не просто смотришь.</p>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+
+          <article class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-acc">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6-6 6"/><path d="M13 20h6"/></svg>
+              </span>
+              <span class="font-mono text-xs text-slate-600">01</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Основы промптинга и ИИ-инструменты</h3>
+            <p class="mt-2 text-sm text-slate-400">Как «разговаривать» с моделями, из чего собирается современный AI-стек.</p>
+            <p class="mt-3 font-mono text-xs text-acc2">→ соберёшь свой набор инструментов и первый рабочий промпт-шаблон</p>
+          </article>
+
+          <article class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-acc">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+              </span>
+              <span class="font-mono text-xs text-slate-600">02</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Первый сайт с ИИ</h3>
+            <p class="mt-2 text-sm text-slate-400">От идеи до сверстанной страницы, которую нейросеть собирает под твоим управлением.</p>
+            <p class="mt-3 font-mono text-xs text-acc2">→ опубликуешь настоящий лендинг по своей ссылке</p>
+          </article>
+
+          <article class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-acc">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></svg>
+              </span>
+              <span class="font-mono text-xs text-slate-600">03</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Автоматизации и боты</h3>
+            <p class="mt-2 text-sm text-slate-400">Связки сервисов, Telegram-боты, обработка данных без ручной рутины.</p>
+            <p class="mt-3 font-mono text-xs text-acc2">→ запустишь Telegram-бота и авто-сценарий на реальных данных</p>
+          </article>
+
+          <article class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-acc">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+              </span>
+              <span class="font-mono text-xs text-slate-600">04</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Свой продукт + деплой</h3>
+            <p class="mt-2 text-sm text-slate-400">Собираешь сервис с интерфейсом и базой и выкатываешь его в интернет.</p>
+            <p class="mt-3 font-mono text-xs text-acc2">→ задеплоишь работающий мини-сервис в прод</p>
+          </article>
+
+          <article class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-acc">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <span class="font-mono text-xs text-slate-600">05</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Монетизация и фриланс</h3>
+            <p class="mt-2 text-sm text-slate-400">Где брать заказы, как оценивать работу и упаковать себя как исполнителя.</p>
+            <p class="mt-3 font-mono text-xs text-acc2">→ оформишь профиль и откликнешься на первые заказы</p>
+          </article>
+
+          <!-- CTA-карточка -->
+          <article class="reveal flex flex-col justify-between rounded-2xl border border-dashed border-line bg-transparent p-6">
+            <div>
+              <h3 class="text-lg font-semibold text-white">Готов начать?</h3>
+              <p class="mt-2 text-sm text-slate-400">Забронируй место на ближайшем потоке — мест ограниченно из-за живых разборов.</p>
+            </div>
+            <a href="#apply" class="mt-6 rounded-xl bg-acc px-5 py-3 text-center font-semibold text-ink transition hover:brightness-110">Записаться</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КАК ПРОХОДИТ ОБУЧЕНИЕ ============ -->
+    <section id="how" class="border-t border-line/60 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Как проходит обучение</h2>
+        <p class="reveal mt-3 max-w-xl text-slate-400">Простой ритм: смотришь короткое, сразу делаешь, получаешь фидбек.</p>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-4">
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="font-mono text-3xl font-bold grad-text">01</div>
+            <h3 class="mt-3 font-semibold text-white">Короткий урок</h3>
+            <p class="mt-2 text-sm text-slate-400">10–20 минут по делу, без воды и лишней теории.</p>
+          </div>
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="font-mono text-3xl font-bold grad-text">02</div>
+            <h3 class="mt-3 font-semibold text-white">Практика</h3>
+            <p class="mt-2 text-sm text-slate-400">Задание, где ты собираешь кусочек своего проекта.</p>
+          </div>
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="font-mono text-3xl font-bold grad-text">03</div>
+            <h3 class="mt-3 font-semibold text-white">Разбор</h3>
+            <p class="mt-2 text-sm text-slate-400">Ревью работы и ответы на вопросы в чате и на созвоне.</p>
+          </div>
+          <div class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="font-mono text-3xl font-bold grad-text">04</div>
+            <h3 class="mt-3 font-semibold text-white">Результат</h3>
+            <p class="mt-2 text-sm text-slate-400">Готовый проект в портфолио и понятный следующий шаг.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ РЕЗУЛЬТАТЫ СТУДЕНТОВ ============ -->
+    <section class="border-t border-line/60">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Что получается у студентов</h2>
+        <p class="reveal mt-3 max-w-xl text-slate-400">Истории с потоков — короткие, без приукрашивания.</p>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <figure class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-full bg-acc/15 font-semibold text-acc">АК</span>
+              <div>
+                <div class="font-semibold text-white">Артём, 24</div>
+                <div class="font-mono text-xs text-slate-500">маркетолог</div>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-slate-300">«Собрал лендинг для своего пет-проекта за вечер. Раньше думал, что это месяцы верстки — оказалось, вопрос правильных промптов.»</blockquote>
+            <figcaption class="mt-4 font-mono text-xs text-acc2">→ лендинг за вечер</figcaption>
+          </figure>
+
+          <figure class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-full bg-acc2/15 font-semibold text-acc2">МД</span>
+              <div>
+                <div class="font-semibold text-white">Марина, 31</div>
+                <div class="font-mono text-xs text-slate-500">в декрете</div>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-slate-300">«На третьем модуле взяла первый заказ на фрилансе — бот для записи в маленькую студию. Окупила обучение с одного проекта.»</blockquote>
+            <figcaption class="mt-4 font-mono text-xs text-acc2">→ первый заказ на фрилансе</figcaption>
+          </figure>
+
+          <figure class="reveal grad-border rounded-2xl bg-panel p-6">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-full bg-acc/15 font-semibold text-acc">СН</span>
+              <div>
+                <div class="font-semibold text-white">Сергей, 29</div>
+                <div class="font-mono text-xs text-slate-500">аналитик</div>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-slate-300">«Автоматизировал недельные отчёты на работе. То, что делал руками по 2 часа, теперь собирается само. Начальник заметил.»</blockquote>
+            <figcaption class="mt-4 font-mono text-xs text-acc2">→ автоматизация на работе</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ТАРИФЫ ============ -->
+    <section id="pricing" class="border-t border-line/60 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Тарифы</h2>
+        <p class="reveal mt-3 max-w-xl text-slate-400">Одна программа — три формата участия. Доступ к урокам остаётся навсегда.</p>
+
+        <div class="mt-10 grid items-start gap-4 md:grid-cols-3">
+
+          <!-- Самостоятельный -->
+          <div class="reveal grad-border rounded-2xl bg-panel p-7">
+            <h3 class="font-semibold text-white">Самостоятельный</h3>
+            <p class="mt-1 text-sm text-slate-400">Учишься в своём темпе.</p>
+            <div class="mt-5 text-3xl font-extrabold text-white">18 000 ₽</div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex gap-2"><span class="text-acc">✓</span> Все 5 модулей и уроки</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Практические задания</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Доступ к чату потока</li>
+              <li class="flex gap-2 text-slate-600"><span>—</span> Без личных разборов</li>
+            </ul>
+            <a href="#apply" class="mt-7 block rounded-xl border border-line px-5 py-3 text-center font-semibold text-slate-200 transition hover:border-slate-500">Выбрать</a>
+          </div>
+
+          <!-- С поддержкой (популярный) -->
+          <div class="reveal relative grad-border rounded-2xl bg-gradient-to-b from-white/[0.06] to-panel p-7 ring-1 ring-acc/40">
+            <span class="absolute -top-3 left-7 rounded-full bg-acc px-3 py-1 text-xs font-bold text-ink">популярный</span>
+            <h3 class="font-semibold text-white">С поддержкой</h3>
+            <p class="mt-1 text-sm text-slate-400">Учёба с обратной связью.</p>
+            <div class="mt-5 text-3xl font-extrabold text-white">36 000 ₽</div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex gap-2"><span class="text-acc">✓</span> Всё из «Самостоятельного»</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Проверка заданий с фидбеком</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Еженедельные живые разборы</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Помощь с первым портфолио</li>
+            </ul>
+            <a href="#apply" class="mt-7 block rounded-xl bg-acc px-5 py-3 text-center font-semibold text-ink transition hover:brightness-110">Выбрать</a>
+          </div>
+
+          <!-- Индивидуальный -->
+          <div class="reveal grad-border rounded-2xl bg-panel p-7">
+            <h3 class="font-semibold text-white">Индивидуальный</h3>
+            <p class="mt-1 text-sm text-slate-400">Наставник один на один.</p>
+            <div class="mt-5 text-3xl font-extrabold text-white">58 000 ₽</div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex gap-2"><span class="text-acc">✓</span> Всё из «С поддержкой»</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Личный наставник и созвоны</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Проект под твою цель</li>
+              <li class="flex gap-2"><span class="text-acc">✓</span> Помощь с первыми заказами</li>
+            </ul>
+            <a href="#apply" class="mt-7 block rounded-xl border border-line px-5 py-3 text-center font-semibold text-slate-200 transition hover:border-slate-500">Выбрать</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="border-t border-line/60 scroll-mt-20">
+      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <h2 class="reveal text-3xl font-bold tracking-tight text-white sm:text-4xl">Частые вопросы</h2>
+
+        <div class="mt-8 space-y-3">
+          <details class="reveal grad-border rounded-xl bg-panel">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-white">
+              Нужен ли опыт программирования?
+              <span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/5 text-acc transition-transform">+</span>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">Нет. Мы стартуем с нуля. Достаточно уметь пользоваться браузером — всё остальное собираешь вместе с нейросетью. Опыт в IT будет плюсом, но не требованием.</p>
+          </details>
+
+          <details class="reveal grad-border rounded-xl bg-panel">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-white">
+              Сколько времени нужно в неделю?
+              <span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/5 text-acc transition-transform">+</span>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">Комфортный темп — 4–6 часов в неделю. Уроки короткие, их можно смотреть частями. Если пропустишь — всё останется в записи, догонишь в удобное время.</p>
+          </details>
+
+          <details class="reveal grad-border rounded-xl bg-panel">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-white">
+              Какой компьютер нужен?
+              <span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/5 text-acc transition-transform">+</span>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">Подойдёт любой ноутбук или ПК с браузером — Windows, macOS или Linux. Мы работаем в облачных инструментах, мощное железо не нужно. Планшета, к сожалению, недостаточно.</p>
+          </details>
+
+          <details class="reveal grad-border rounded-xl bg-panel">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-white">
+              Будет ли портфолио?
+              <span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/5 text-acc transition-transform">+</span>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">Да. Каждый модуль заканчивается готовым проектом: лендинг, бот, мини-сервис. К финалу у тебя 3–4 работы с живыми ссылками, которые можно показывать заказчикам.</p>
+          </details>
+
+          <details class="reveal grad-border rounded-xl bg-panel">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium text-white">
+              Что если не получится?
+              <span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/5 text-acc transition-transform">+</span>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">Мы рядом на каждом шаге: чат, разборы и наставник (на нужных тарифах). Если застрял — помогаем распутать. Первые 7 дней можно вернуть оплату, если формат не подошёл.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ФОРМА ЗАЯВКИ ============ -->
+    <section id="apply" class="border-t border-line/60 scroll-mt-20">
+      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <div class="grad-border overflow-hidden rounded-3xl bg-gradient-to-b from-white/[0.05] to-panel p-8 md:p-10">
+          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Записаться на поток</h2>
+          <p class="mt-3 text-slate-400">Оставь контакт — расскажем про ближайший старт, тарифы и ответим на вопросы. Без спама.</p>
+
+          <form id="applyForm" novalidate class="mt-8 space-y-4">
+            <div>
+              <label for="name" class="mb-1.5 block text-sm text-slate-300">Имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к тебе обращаться"
+                class="w-full rounded-xl border border-line bg-ink px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-acc/60 focus:ring-2 focus:ring-acc/20" />
+              <p class="mt-1 hidden text-xs text-red-400" data-error="name">Введите имя</p>
+            </div>
+
+            <div>
+              <label for="contact" class="mb-1.5 block text-sm text-slate-300">Телефон или Telegram</label>
+              <input id="contact" name="contact" type="text" placeholder="+7 900 000-00-00 или @username"
+                class="w-full rounded-xl border border-line bg-ink px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-acc/60 focus:ring-2 focus:ring-acc/20" />
+              <p class="mt-1 hidden text-xs text-red-400" data-error="contact">Укажите телефон или Telegram (@username)</p>
+            </div>
+
+            <button type="submit" id="submitBtn"
+              class="w-full rounded-xl bg-acc px-6 py-3.5 font-semibold text-ink transition hover:brightness-110 disabled:opacity-60">
+              Отправить заявку
+            </button>
+
+            <p class="text-center text-xs text-slate-500">Нажимая кнопку, ты соглашаешься с обработкой данных согласно <a href="#" class="underline hover:text-slate-300">политике конфиденциальности</a>.</p>
+          </form>
+
+          <!-- Успех -->
+          <div id="applySuccess" class="hidden rounded-2xl border border-acc/30 bg-acc/5 p-8 text-center">
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-acc text-ink">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Заявка принята</h3>
+            <p class="mt-2 text-slate-400">Свяжемся в течение дня. Проверь Telegram и телефон.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="border-t border-line/60">
+    <div class="mx-auto max-w-6xl px-5 py-10">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <a href="#top" class="flex items-center gap-2 font-mono text-lg font-bold">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-acc text-ink">⚡</span>
+          vibe<span class="grad-text">forge</span>
+        </a>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
+          <a href="#program" class="hover:text-white">Программа</a>
+          <a href="#how" class="hover:text-white">Как учим</a>
+          <a href="#pricing" class="hover:text-white">Тарифы</a>
+          <a href="#faq" class="hover:text-white">FAQ</a>
+          <a href="#" class="hover:text-white">Политика конфиденциальности</a>
+        </nav>
+      </div>
+      <div class="mt-8 flex flex-col justify-between gap-2 border-t border-line/60 pt-6 text-xs text-slate-600 sm:flex-row">
+        <span>© 2026 vibeforge. Учим создавать продукты с ИИ.</span>
+        <span class="font-mono">made without classic code</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JS ============ -->
+  <script>
+    // --- Бургер-меню ---
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+    );
+
+    // --- Анимация появления блоков ---
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // --- Печатающийся промпт в терминале ---
+    const typedEl = document.getElementById('typed');
+    const aiResp = document.getElementById('aiResp');
+    const prompt = 'собери мне лендинг с формой заявки и деплоем';
+    let i = 0;
+    function typeChar() {
+      if (i <= prompt.length) {
+        typedEl.textContent = prompt.slice(0, i);
+        i++;
+        setTimeout(typeChar, 55 + Math.random() * 45);
+      } else {
+        setTimeout(() => aiResp.classList.remove('hidden'), 500);
+      }
+    }
+    setTimeout(typeChar, 700);
+
+    // --- Форма заявки ---
+    // TODO: вставь сюда URL вебхука (например, эндпоинт, который шлёт уведомление в Telegram-бот)
+    const WEBHOOK_URL = "https://example.com/webhook";
+
+    const form = document.getElementById('applyForm');
+    const success = document.getElementById('applySuccess');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showError(field, show) {
+      const input = form.elements[field];
+      const err = form.querySelector(`[data-error="${field}"]`);
+      err.classList.toggle('hidden', !show);
+      input.classList.toggle('border-red-500/60', show);
+      input.classList.toggle('border-line', !show);
+    }
+
+    function validate() {
+      const name = form.elements['name'].value.trim();
+      const contact = form.elements['contact'].value.trim();
+      // Телефон (7+ цифр) ИЛИ Telegram (@ и минимум 3 символа)
+      const phoneOk = (contact.match(/\d/g) || []).length >= 7;
+      const tgOk = /^@?[a-zA-Z0-9_]{3,}$/.test(contact);
+      const nameOk = name.length >= 2;
+      const contactOk = phoneOk || tgOk;
+      showError('name', !nameOk);
+      showError('contact', !contactOk);
+      return nameOk && contactOk;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем…';
+
+      const payload = {
+        name: form.elements['name'].value.trim(),
+        contact: form.elements['contact'].value.trim(),
+        source: 'vibeforge-landing',
+        ts: new Date().toISOString(),
+      };
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        // Форму всё равно считаем отправленной для UX; лид можно продублировать из логов вебхука
+        console.error('Не удалось отправить заявку:', err);
+      } finally {
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+      }
+    });
+
+    // Снимаем ошибку при вводе
+    ['name', 'contact'].forEach((f) =>
+      form.elements[f].addEventListener('input', () => showError(f, false))
+    );
+  </script>
+</body>
+</html>
